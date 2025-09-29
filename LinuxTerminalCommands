@@ -1,0 +1,4 @@
+# The following Linux (and possibly UNIX) terminal commands are for searching through .csv files
+
+# To print all the distinct values in a column with header NAME use
+awk -F',' 'NR==1 {for (i=1; i<=NF; i++) if ($i=="NAME") col=i; next} {print $col}' file.csv | sort | uniq
