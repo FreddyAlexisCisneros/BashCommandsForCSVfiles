@@ -4,3 +4,4 @@
 awk -F',' 'NR==1 {for (i=1; i<=NF; i++) if ($i=="NAME") col=i; next} {print $col}' file.csv | sort | uniq
 
 # To print different entries associated with a search
+awk -F',' 'NR==1{for(i=1;i<=NF;i++){if($i=="CMT")c=i;if($i=="DV")a=i}print "CMT AMT";next} $c==5{print $c,$a}' file.csv
