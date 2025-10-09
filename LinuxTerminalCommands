@@ -5,3 +5,6 @@ awk -F',' 'NR==1 {for (i=1; i<=NF; i++) if ($i=="NAME") col=i; next} {print $col
 
 # To print different entries associated with a search
 awk -F',' 'NR==1{for(i=1;i<=NF;i++){if($i=="CMT")c=i;if($i=="DV")a=i}print "CMT AMT";next} $c==5{print $c,$a}' file.csv
+
+# to copy the first N rows of a file to a daughter file.
+head -n N source.csv > target.csv
